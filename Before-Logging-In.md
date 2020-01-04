@@ -2,27 +2,29 @@ These are the steps that need to occur before logging as my active directory use
 
 ## Easy option
 
-1. Set the machine hostname (in System Preferences -> Sharing -> Name)
-2. Join AD:
+1. Enable FileVault (System Preferences -> Security & Privacy -> FileVault -> Turn On FileVault...)
+2. Set the machine hostname (in System Preferences -> Sharing -> Name)
+3. Join AD:
    ```
    # sudo dsconfigad -add twopats.thepatrick.cloud -username patrick
    ... enter local admin users password
    ... enter active directory password for patrick
    ```
-3. Download [Setup New Computer.pkg](#) and run it.
+4. Download [Setup New Computer.pkg](https://github.com/thepatrick/setup-new-computer/releases) and run it.
 
 ## Manual Steps
 
-1. Set the machine hostname (in System Preferences -> Sharing -> Name)
-2. Bind to Active Directory
+1. Enable FileVault (System Preferences -> Security & Privacy -> FileVault -> Turn On FileVault...)
+2. Set the machine hostname (in System Preferences -> Sharing -> Name)
+3. Bind to Active Directory
     1. Create Mobile Account: `On`
     2. Require confirmation for mobile accounts: `Off`
     3. Default shell: `/bin/zsh` (if Catalina, else leave at default)
     4. Admin: `On` for `TWOPATS\Mac-LocalAdmin` only
-3. Download [thepatrick.cloud.pem](https://ssl.thepatrick.cloud/thepatrick.cloud.pem) and [twopats. thepatrick.cloud.pem](https://ssl.thepatrick.cloud/twopats.thepatrick.cloud.pem), and trust them:
+4. Download [thepatrick.cloud.pem](https://ssl.thepatrick.cloud/thepatrick.cloud.pem) and [twopats. thepatrick.cloud.pem](https://ssl.thepatrick.cloud/twopats.thepatrick.cloud.pem), and trust them:
     1. `sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain thepatrick.cloud.pem`
     2. `sudo security add-trusted-cert -d -r trustAsRoot -k /Library/Keychains/System.keychain twopats.thepatrick.cloud.pem`
-4. Write `/etc/SmartcardLogin.plist`:
+5. Write `/etc/SmartcardLogin.plist`:
 
    ```
    <?xml version="1.0" encoding="UTF-8"?>
@@ -49,4 +51,8 @@ These are the steps that need to occur before logging as my active directory use
      <string>NoSmartcardRequired</string>
    </dict>
    </plist>
+   ```
+6. Disable Filevault AutoLogin (otherwise on boot the smart card will be skipped!)
+   ```
+   # defaults write /Library/Preferences/com.apple.loginwindow DisableFDEAutologin -bool YES
    ```
