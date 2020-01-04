@@ -55,5 +55,5 @@ If the download does not work, then this replicates what the installer does:
    ```
 4. Disable Filevault AutoLogin (otherwise on boot the smart card will be skipped!)
    ```
-   # defaults write /Library/Preferences/com.apple.loginwindow DisableFDEAutologin -bool YES
+   # defaults write /Library/Preferences/com.apple.loginwindow DisableFDEAutoLogin -bool YES
    ```
