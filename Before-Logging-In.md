@@ -18,7 +18,7 @@ These are the steps that need to occur before logging as my active directory use
     1. Create Mobile Account: `On`
     2. Require confirmation for mobile accounts: `Off`
     3. Default shell: `/bin/zsh` (if Catalina, else leave at default)
-    4. Admin: `On` for `domain admins` and `enterprise admins`.
+    4. Admin: `On` for `TWOPATS\Mac-LocalAdmin` only
 3. Download [thepatrick.cloud.pem](https://ssl.thepatrick.cloud/thepatrick.cloud.pem) and [twopats. thepatrick.cloud.pem](https://ssl.thepatrick.cloud/twopats.thepatrick.cloud.pem), and trust them:
     1. `sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain thepatrick.cloud.pem`
     2. `sudo security add-trusted-cert -d -r trustAsRoot -k /Library/Keychains/System.keychain twopats.thepatrick.cloud.pem`
