@@ -18,28 +18,28 @@
    ```
 9. Import all YubiKey GPG public keys - they'll be in `~/Documents/yubikey*.asc`
 10. Run Ansible
-   ```
-   mkdir ~/Developer
-   cd ~/Developer
-   git clone https://github.com/thepatrick/inventory.git
-   cd inventory
-   
-   # Write a file "vault_password", the value is in 1Password
-   
-   # Install ansible galaxy roles
-   ./ansible-galaxy.sh
-
-   # Run ansible. Create the "ansible-$HOSTNAME.sh" script if required.
-   ./ansible-(hostname).sh
-   ```
+    ```
+    mkdir ~/Developer
+    cd ~/Developer
+    git clone https://github.com/thepatrick/inventory.git
+    cd inventory
+    
+    # Write a file "vault_password", the value is in 1Password
+    
+    # Install ansible galaxy roles
+    ./ansible-galaxy.sh
+ 
+    # Run ansible. Create the "ansible-$HOSTNAME.sh" script if required.
+    ./ansible-(hostname).sh
+    ```
 11. Enable fish as the shell
-   ```
-   # as root:
-   echo /usr/local/bin/fish >> /etc/shells
+    ```
+    # as root:
+    echo /usr/local/bin/fish >> /etc/shells
 
-   # as the user
-   chsh -s /usr/local/bin/fish
-   ```
+    # as the user
+    chsh -s /usr/local/bin/fish
+    ```
 12. Start a new terminal
 13. Install a version of node: `nvm i 14`
 14. Install required Visual Studio Code extensions
@@ -65,7 +65,7 @@
         "window.titleBarStyle": "native",
         "codespaces.accountProvider": "GitHub",
         "editor.suggestSelection": "first",
-  }
+    }
     ```
 16. Add /Applications and $HOME to Dock, set to Display as Folder.
 17. System Preferences Time
