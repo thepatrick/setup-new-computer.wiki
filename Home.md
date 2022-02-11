@@ -1,14 +1,13 @@
 1. Install initial OS updates
 2. Enable FileVault (System Preferences -> Security & Privacy -> FileVault -> Turn On FileVault...)
 3. Set the machine hostname (in System Preferences -> Sharing -> Name)
-4. Download [thepatrick.cloud.pem](https://ssl.thepatrick.cloud/thepatrick.cloud.pem) and install it. You'll need to add it to the system keychain, and mark it as trusted. (On iOS, then go to General -> About -> Certificate Trust Settings, set thepatrick.cloud Root CA to On)
-5. Enrol in MDM using [My Devices](https://wilbert-syd.thepatrick.cloud/mydevices), and then add the device to the `Every Device` device group.
-6. Grab [the panic terminal theme](https://download.panic.com/misc/Panic%20Palette.terminal.zip)
+4. Enrol the machine in [SimpleMDM](http://a.simplemdm.com/admin/auth/sign_in)
+5. Grab [the panic terminal theme](https://download.panic.com/misc/Panic%20Palette.terminal.zip)
    1. Unzip and double click it to activate it
    2. Open Terminal Preferences, choose Profiles, click Panic Palette and then Default.
-7. Install Homebrew
+6. Install Homebrew
    ```
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    ```
 8. Wait for iCloud Drive to sync enough of Documents that `~/Documents/Brewfiles` is ready, and then
    ```
@@ -35,19 +34,51 @@
 11. Enable fish as the shell
     ```
     # as root:
-    echo /usr/local/bin/fish >> /etc/shells
+    echo $(brew --prefix fish)/bin/fish >> /etc/shells
 
     # as the user
-    chsh -s /usr/local/bin/fish
+    chsh -s $(brew --prefix fish)/bin/fish
     ```
 12. Start a new terminal
-13. Install a version of node: `nvm i 14`
-14. Install required Visual Studio Code extensions
+13. Install a version of node: `nvm i 16`
+14. Login to Visual Studio Code (insiders channel, using GitHub) to allow sync of configuration.
+
+16. Add /Applications and $HOME to Dock, set to Display as Folder.
+17. System Preferences Time
+    1. Set Wallpaper
+    2. Security & Privacy -> Require Password: Immediately
+    3. Apple ID -> iCloud (primary):
+        1. Disable: Contacts, Calendars
+        2. Turn on: Photos (unless small drive), Mail, iCloud Drive (including Documents & Desktop), Reminders, Safari, Notes, Siri, Keychain, Find My mac, Home
+    4. Internet Accounts
+       1. Add secondary iCloud account. Enable Contacts, Calendars, Reminders. Disable: Mail, Notes
+       2. Get configuration profile for Email.
+18. Finder
+    1. Preferences -> New Finder windows show: $HOME
+    2. Show Statusbar (`cmd + /`)
+19. Dock
+    1. Remove Siri, LaunchPad, Mail, Contacts, Calendar, Notes, Reminders, Maps, Photos, FaceTime, Pages, Numbers, Keynote, News, Music, Podcasts, TV, App Store, System Preferences
+    2. Add Visual Studio Code, Terminal
+20. Music
+    1. Sign out of iCloud account, sign as desired user.
+21. Calendar
+    1. Preferences -> General -> Default Calendar: Personal (on secondary iCloud account)
+22. Activity Monitor
+    1. Go to the menu bar, and choose View -> Dock Icon -> CPU History.
+23. On Machines with less than 512GB of storage
+    1. Delete GarageBand, iMove, Keynote, Numbers, Pages
+    2. Disable Photos in iCloud
+
+---
+
+No longer needed steps
+
+1. Install required Visual Studio Code extensions
     ```
     code-insiders --install-extension github.github-vscode-theme
     code-insiders --install-extension ms-vscode-remote.vscode-remote-extensionpack
     ```
-15. Open Visual Studio Code, and open settings.json:
+2. Open Visual Studio Code, and open settings.json:
     ```
     {
         "remote.SSH.showLoginTerminal": true,
@@ -67,30 +98,3 @@
         "editor.suggestSelection": "first",
     }
     ```
-16. Add /Applications and $HOME to Dock, set to Display as Folder.
-17. System Preferences Time
-    1. Set Wallpaper
-    2. Extensions -> Touch Bar -> Customize Control Strip...: Replace Siri with Lock Screen
-    3. Security & Privacy -> Require Password: Immediately
-    4. General -> Accent color: Graphite
-    5. Apple ID -> iCloud (primary):
-        1. Disable: Photos, Mail, Contacts, Calendars
-        2. Turn on: iCloud Drive (including Documents & Desktop), Reminders, Safari, Notes, Siri, Keychain, Find My mac, Home
-    6. Internet Accounts
-       1. Add secondary iCloud account. Enable Contacts, Calendars, Reminders. Disable: Mail, Notes
-       2. Get configuration profile for Email.
-18. Finder
-    1. Preferences -> New Finder windows show: $HOME
-    2. Show Statusbar (`cmd + /`)
-19. Dock
-    1. Remove Siri, LaunchPad, Mail, Contacts, Calendar, Notes, Reminders, Maps, Photos, FaceTime, Pages, Numbers, Keynote, News, Music, Podcasts, TV, App Store, System Preferences
-    2. Add Visual Studio Code, Terminal
-    3. Position on Left
-20. Music
-    1. Sign out of iCloud account, sign as desired user.
-21. Calendar
-    1. Preferences -> General -> Default Calendar: Personal (on secondary iCloud account)
-22. Activity Monitor
-    1. Go to the menu bar, and choose View -> Dock Icon -> CPU History.
-23. On Machines with less than 512GB of storage
-    1. Delete GarageBand, iMove, Keynote, Numbers, Pages
