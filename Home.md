@@ -29,7 +29,7 @@
     ./ansible-galaxy.sh
  
     # Run ansible. Create the "ansible-$HOSTNAME.sh" script if required.
-    ./ansible-(hostname).sh
+    ./ansible-(hostname).sh --ask-become-pass
     ```
 11. Enable fish as the shell (`/opt/homebrew/bin/brew` is correct for Apple Silicon)
     ```    
