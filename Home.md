@@ -1,7 +1,7 @@
 1. Install initial OS updates
 2. Enable FileVault (System Preferences -> Security & Privacy -> FileVault -> Turn On FileVault...)
 3. Set the machine hostname (in System Preferences -> Sharing -> Name)
-4. Enrol the machine in [SimpleMDM](http://a.simplemdm.com/admin/auth/sign_in)
+4. Enrol the machine in [JumpCloud](https://console.jumpcloud.com) (a profile can be found in `~/Documents/Setup/`)
 5. Grab the panic terminal theme from `~/Documents/Setup/Panic Palette.terminal`
    1. If needed you can get this from [Panic](https://download.panic.com/misc/Panic%20Palette.terminal.zip), unzip that.
    2. Right click & choose Open.
@@ -15,6 +15,10 @@
    cd ~/Documents/Setup/Brewfiles/$(hostname)
    brew bundle install
    ```
+8. Setup Secretive
+   1. Create a key for this machine
+   2. Add the public key to JumpCloud
+   3. Add the public key to Github
 8. Import all YubiKey GPG public keys - they'll be in `~/Documents/Setup/Yubikeys/yubikey*.asc`
 9. Run Ansible
     ```
