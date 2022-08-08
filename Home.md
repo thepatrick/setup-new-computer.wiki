@@ -2,6 +2,7 @@
 2. Enable FileVault (System Preferences -> Security & Privacy -> FileVault -> Turn On FileVault...)
 3. Set the machine hostname (in System Preferences -> Sharing -> Name)
 4. Enrol the machine in [JumpCloud](https://console.jumpcloud.com) (a profile can be found in `~/Documents/Setup/`)
+   1. Once enrolled, bind users as needed from the JumpCloud console.
 5. Grab the panic terminal theme from `~/Documents/Setup/Panic Palette.terminal`
    1. If needed you can get this from [Panic](https://download.panic.com/misc/Panic%20Palette.terminal.zip), unzip that.
    2. Right click & choose Open.
@@ -41,7 +42,7 @@
     chsh -s $(/opt/homebrew/bin/brew --prefix)/bin/fish
     ```
 12. Start a new terminal
-13. Install a version of node: `nvm i 16`
+13. Install a version of node: `nvm i stable && nvm alias default stable`
 14. Login to Visual Studio Code (insiders channel, using GitHub) to allow sync of configuration.
 15. Add /Applications and $HOME to Dock, set to Display as Folder.
 16. System Preferences Time
@@ -65,6 +66,7 @@
     1. Preferences -> General -> Default Calendar: Personal (on secondary iCloud account)
 21. Activity Monitor
     1. Go to the menu bar, and choose View -> Dock Icon -> CPU History.
+22. Setup Cloudflare Zero Trust
 
 ---
 
