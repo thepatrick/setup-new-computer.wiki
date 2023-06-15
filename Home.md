@@ -20,7 +20,6 @@
    1. Create a key for this machine
    2. Add the public key to JumpCloud
    3. Add the public key to Github
-8. Import all YubiKey GPG public keys - they'll be in `~/Documents/Setup/Yubikeys/yubikey*.asc`
 9. Run Ansible
     ```
     mkdir ~/Developer
