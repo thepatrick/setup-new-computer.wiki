@@ -1,5 +1,5 @@
 1. Install initial OS updates
-2. Enable FileVault (System Preferences -> Security & Privacy -> FileVault -> Turn On FileVault...)
+2. Enable FileVault (System Preferences -> Security & Privacy -> FileVault -> Turn On FileVault...; System Settings -> Privacy & Security -> FileVault -> Turn On...)
 3. Set the machine hostname (in System Preferences -> Sharing -> Name)
 4. Enrol the machine in [JumpCloud](https://console.jumpcloud.com) (a profile can be found in `~/Documents/Setup/`)
    1. Once enrolled, bind users as needed from the JumpCloud console.
