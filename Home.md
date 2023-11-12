@@ -46,13 +46,13 @@
 15. Add /Applications and $HOME to Dock, set to Display as Folder.
 16. System Preferences Time
     1. Set Wallpaper
-    2. Security & Privacy -> Require Password: Immediately
+    2. Lock Screen -> Require password: Immediately
     3. Apple ID -> iCloud (primary):
         1. Disable: Contacts, Calendars
         2. Turn on: Photos (unless small drive), Mail, iCloud Drive (including Documents & Desktop), Reminders, Safari, Notes, Siri, Keychain, Find My mac, Home
     4. Internet Accounts
        1. Add secondary iCloud account. Enable Contacts, Calendars, Reminders. Disable: Mail, Notes
-       2. Get configuration profile for Email.
+    5. Desktop & Dock -> Click wallpaper to reveal desktop: Only in Stage Manager
 17. Finder
     1. Preferences -> New Finder windows show: $HOME
     2. Show Statusbar (`cmd + /`)
@@ -65,7 +65,7 @@
     1. Preferences -> General -> Default Calendar: Personal (on secondary iCloud account)
 21. Activity Monitor
     1. Go to the menu bar, and choose View -> Dock Icon -> CPU History.
-22. Setup Cloudflare Zero Trust
+22. Setup Tailscale
 
 ---
 
