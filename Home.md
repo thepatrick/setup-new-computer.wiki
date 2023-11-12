@@ -41,7 +41,7 @@
     chsh -s $(/opt/homebrew/bin/brew --prefix)/bin/fish
     ```
 12. Start a new terminal
-13. Install a version of node: `nvm i stable && nvm alias default stable`
+13. Install a version of node: `nvm install latest`, and then set that as the default (e.g. `set --universal nvm_default_version v21.1.0`)
 14. Login to Visual Studio Code (insiders channel, using GitHub) to allow sync of configuration.
 15. Add /Applications and $HOME to Dock, set to Display as Folder.
 16. System Preferences Time
