@@ -16,7 +16,7 @@
    cd ~/Documents/Setup/Brewfiles/$(hostname)
    brew bundle install
    ```
-8. Setup Secretive
+8. Setup Secretive `sudo /usr/local/Installomator/Installomator.sh secretive`
    1. Create a key for this machine
    2. Add the public key to JumpCloud
    3. Add the public key to Github
